@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapNoMark — Free Video Downloader Without Watermark (YouTube, Facebook, TikTok)</title>
+
+  <!-- Google Search SEO Meta Tags -->
+  <meta name="description" content="Download single videos without watermark from YouTube, Facebook, and TikTok online for free. Fast 1080p Full HD, 4K MP4 & 320kbps MP3 extraction with SnapNoMark." />
+  <meta name="keywords" content="video downloader, no watermark video downloader, youtube downloader, facebook video downloader, tiktok no watermark, mp4 downloader, mp3 converter, snapnomark" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="SnapNoMark" />
+  <meta name="theme-color" content="#C62828" />
+  <link rel="canonical" href="https://snapnomark.com/" />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SnapNoMark" />
+  <meta property="og:title" content="SnapNoMark — Video Downloader Without Watermark" />
+  <meta property="og:description" content="Download single videos without watermark from YouTube, Facebook, and TikTok online in 1080p Full HD MP4 and 320kbps MP3." />
+  <meta property="og:url" content="https://snapnomark.com/" />
+  <meta property="og:image" content="https://snapnomark.com/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SnapNoMark — Video Downloader Without Watermark" />
+  <meta name="twitter:description" content="Fast, free single-video extraction from YouTube, Facebook & TikTok with no watermark." />
+
+  <!-- JSON-LD FAQPage Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is SnapNoMark free to use without watermarks?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. SnapNoMark is 100% free for downloading single videos in MP4 and MP3 formats without any SnapNoMark or platform watermarks."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which platforms and video formats are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SnapNoMark supports single public videos and reels from YouTube, Facebook, and TikTok. You can save files in 1080p Full HD MP4, 720p HD MP4, 480p SD MP4, or extract 320kbps MP3 audio."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is there a 5-second wait for 1080p Full HD downloads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "High-bitrate 1080p Full HD video and audio muxing requires dedicated server processing. A short 5-second sponsored view keeps 1080p downloads completely free without subscriptions, while 720p, 480p, and MP3 download immediately."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to install an app or browser extension?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No software installation is required. SnapNoMark works directly inside any modern desktop or mobile browser on Windows, macOS, Android, and iOS."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does SnapNoMark store my downloaded videos or history?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. SnapNoMark processes video links on demand and does not permanently store user videos or personal download histories."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 12px 35px -10px rgba(15, 23, 42, 0.12)',
+            'hero-input': '0 18px 40px -12px rgba(0, 0, 0, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+
+    .hero-transition {
+      transition: background-color 0.35s cubic-bezier(0.4, 0, 0.2, 1), background-image 0.35s ease;
+    }
+
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease-out;
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.08); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 0; }
+    }
+    .pulse-ring {
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide-up {
+      animation: slideUpFade 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#C62828]/20 selection:text-[#C62828]">
+
+  <!-- ==================== STICKY TOP HEADER BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-9 h-9 rounded-full bg-[#C62828] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+          <i data-lucide="download" class="w-5 h-5 stroke-[2.4]"></i>
+        </span>
+        <span class="text-xl font-extrabold tracking-tight text-slate-900">
+          Snap<span class="text-[#C62828]">NoMark</span>
+        </span>
+      </a>
+
+      <!-- Right Navigation & Language Dropdown -->
+      <div class="flex items-center gap-2 sm:gap-5">
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-semibold text-slate-600" aria-label="Platform Downloaders">
+          <button type="button" data-nav-platform="youtube" class="nav-platform-btn px-3 py-2 rounded-lg hover:text-[#C62828] hover:bg-red-50/70 transition-colors cursor-pointer">
+            YouTube Downloader
+          </button>
+          <button type="button" data-nav-platform="facebook" class="nav-platform-btn px-3 py-2 rounded-lg hover:text-[#1877F2] hover:bg-blue-50/70 transition-colors cursor-pointer">
+            Facebook Downloader
+          </button>
+          <button type="button" data-nav-platform="tiktok" class="nav-platform-btn px-3 py-2 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer">
+            TikTok Downloader
+          </button>
+        </nav>
+
+        <!-- Interactive Language Selector Dropdown -->
+        <div class="relative" id="langDropdownWrapper">
+          <button
+            type="button"
+            id="langDropdownBtn"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700 transition-colors cursor-pointer"
+          >
+            <i data-lucide="globe" class="w-4 h-4 text-[#C62828]"></i>
+            <span id="currentLangLabel">English</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500 transition-transform" id="langChevron"></i>
+          </button>
+
+          <ul
+            id="langDropdownMenu"
+            role="listbox"
+            aria-label="Select Language"
+            class="hidden absolute right-0 mt-2 w-44 bg-white rounded-xl border border-slate-200 shadow-lg py-1.5 z-50 text-sm"
+          >
+            <li><button type="button" data-lang="en" class="lang-option w-full text-left px-3.5 py-2 hover:bg-red-50 hover:text-[#C62828] font-medium flex items-center justify-between text-[#C62828] bg-red-50/50"><span>English</span><span class="text-[11px] font-bold uppercase text-slate-400">EN</span></button></li>
+            <li><button type="button" data-lang="km" class="lang-option w-full text-left px-3.5 py-2 hover:bg-red-50 hover:text-[#C62828] font-medium flex items-center justify-between text-slate-700"><span>ភាសាខ្មែរ</span><span class="text-[11px] font-bold uppercase text-slate-400">KM</span></button></li>
+            <li><button type="button" data-lang="es" class="lang-option w-full text-left px-3.5 py-2 hover:bg-red-50 hover:text-[#C62828] font-medium flex items-center justify-between text-slate-700"><span>Español</span><span class="text-[11px] font-bold uppercase text-slate-400">ES</span></button></li>
+            <li><button type="button" data-lang="fr" class="lang-option w-full text-left px-3.5 py-2 hover:bg-red-50 hover:text-[#C62828] font-medium flex items-center justify-between text-slate-700"><span>Français</span><span class="text-[11px] font-bold uppercase text-slate-400">FR</span></button></li>
+            <li><button type="button" data-lang="vi" class="lang-option w-full text-left px-3.5 py-2 hover:bg-red-50 hover:text-[#C62828] font-medium flex items-center justify-between text-slate-700"><span>Tiếng Việt</span><span class="text-[11px] font-bold uppercase text-slate-400">VI</span></button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- ==================== BOLD HERO BANNER ==================== -->
+    <section
+      id="heroSection"
+      class="hero-transition relative bg-[#C62828] text-white pt-8 pb-16 sm:pt-11 sm:pb-20 px-4 sm:px-6 overflow-visible"
+      style="background-image: radial-gradient(circle at 18% 12%, rgba(255,255,255,0.12) 0%, transparent 45%), radial-gradient(circle at 85% 80%, rgba(0,0,0,0.16) 0%, transparent 50%);"
+    >
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+
+        <!-- Platform Switcher Pill Bar -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-full bg-black/20 backdrop-blur-sm border border-white/15 mb-7" role="tablist" aria-label="Select Platform">
+          <button type="button" role="tab" aria-selected="true" data-platform="all" class="platform-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-white text-[#C62828] shadow-sm cursor-pointer">
+            All-in-One
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-platform="youtube" class="platform-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-white/90 hover:text-white hover:bg-white/10 cursor-pointer flex items-center gap-1.5">
+            <i data-lucide="youtube" class="w-4 h-4"></i>
+            <span>YouTube</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-platform="facebook" class="platform-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-white/90 hover:text-white hover:bg-white/10 cursor-pointer flex items-center gap-1.5">
+            <i data-lucide="facebook" class="w-4 h-4"></i>
+            <span>Facebook</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-platform="tiktok" class="platform-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-white/90 hover:text-white hover:bg-white/10 cursor-pointer flex items-center gap-1.5">
+            <i data-lucide="music-2" class="w-4 h-4"></i>
+            <span>TikTok</span>
+          </button>
+        </div>
+
+        <!-- Hero Title & Subtitle -->
+        <h1 id="heroTitle" class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3 drop-shadow-sm">
+          Video Downloader
+        </h1>
+        <p id="heroSubtitle" class="text-base sm:text-lg text-white/90 max-w-2xl mx-auto mb-8 font-medium leading-relaxed">
+          Download single videos without watermark from YouTube, Facebook, and TikTok online
+        </p>
+
+        <!-- Translucent URL Input + Solid White Download Button -->
+        <form id="downloadForm" class="max-w-3xl mx-auto" novalidate>
+          <div class="flex flex-col sm:flex-row items-stretch gap-3 shadow-hero-input rounded-2xl">
+            <!-- Translucent Input Container -->
+            <div class="flex-1 flex items-center bg-white/20 backdrop-blur-md border border-white/30 rounded-xl px-3 sm:px-4 py-2 focus-within:bg-white/25 focus-within:border-white/70 transition-all">
+              <i data-lucide="link-2" class="w-5 h-5 text-white/80 shrink-0 mr-2.5 hidden sm:block"></i>
+              <input
+                type="url"
+                id="videoUrlInput"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Paste YouTube, Facebook, or TikTok video link here..."
+                aria-label="Video URL"
+                class="w-full bg-transparent text-white placeholder-white/75 text-sm sm:text-base font-medium focus:outline-none py-2 pr-2"
+              />
+              <!-- Clear X Button -->
+              <button
+                type="button"
+                id="clearInputBtn"
+                aria-label="Clear URL input"
+                title="Clear"
+                class="hidden p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition-colors mr-1.5 cursor-pointer shrink-0"
+              >
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+              <!-- Inner White Paste Button -->
+              <button
+                type="button"
+                id="pasteBtn"
+                class="inline-flex items-center gap-1.5 bg-white text-slate-800 hover:bg-slate-100 active:scale-95 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-lg shadow-sm transition-all shrink-0 cursor-pointer"
+              >
+                <i data-lucide="clipboard-paste" class="w-4 h-4 text-slate-700"></i>
+                <span id="pasteBtnText">Paste</span>
+              </button>
+            </div>
+
+            <!-- Solid White Download Button -->
+            <button
+              type="submit"
+              id="submitDownloadBtn"
+              class="sm:w-44 bg-white hover:bg-slate-50 active:scale-[0.98] text-[#C62828] font-bold text-base px-6 py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+            >
+              <span id="submitBtnIconSlot" class="inline-flex items-center"><i data-lucide="download" class="w-5 h-5 stroke-[2.4]"></i></span>
+              <span id="submitBtnText">Download</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Quick Sample Test Links -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-white/85">
+          <span class="font-semibold text-white/75" id="trySampleLabel">Try sample:</span>
+          <button type="button" data-sample-platform="youtube" data-sample-url="https://www.youtube.com/watch?v=jNQXAC9IVRw" class="sample-link-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white font-medium transition-colors cursor-pointer">
+            <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+            <span>YouTube Video</span>
+          </button>
+          <button type="button" data-sample-platform="facebook" data-sample-url="https://www.facebook.com/reel/104928374651209" class="sample-link-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white font-medium transition-colors cursor-pointer">
+            <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i>
+            <span>Facebook Reel/Video</span>
+          </button>
+          <button type="button" data-sample-platform="tiktok" data-sample-url="https://www.tiktok.com/@creator/video/739481029384756" class="sample-link-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white font-medium transition-colors cursor-pointer">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>TikTok No-Watermark</span>
+          </button>
+        </div>
+
+        <!-- Clean White Feature Highlight Card Inside Hero -->
+        <div class="mt-8 max-w-2xl mx-auto bg-white text-slate-800 rounded-2xl px-5 py-3.5 shadow-card border border-white/40 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs sm:text-sm font-semibold">
+          <span class="inline-flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+            <span>No Watermark • 1080p Full HD &amp; 4K</span>
+          </span>
+          <span class="hidden sm:inline text-slate-300">—</span>
+          <span class="inline-flex items-center gap-1.5">
+            <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
+            <span>Fast Single Video Extraction</span>
+          </span>
+          <span class="hidden sm:inline text-slate-300">—</span>
+          <span class="inline-flex items-center gap-1.5">
+            <i data-lucide="file-audio" class="w-4 h-4 text-[#C62828]" id="highlightAudioIcon"></i>
+            <span>MP4 &amp; MP3 Ready</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Subtle White Bottom-Center Chevron Tab Overlapping Hero Border -->
+      <a
+        href="#how-to-section"
+        aria-label="Scroll to How to Download section"
+        class="absolute left-1/2 -translate-x-1/2 -bottom-5 z-20 w-11 h-11 rounded-full bg-white text-slate-600 hover:text-[#C62828] border border-slate-200 shadow-md flex items-center justify-center hover:translate-y-0.5 transition-all"
+      >
+        <i data-lucide="chevron-down" class="w-5 h-5"></i>
+      </a>
+    </section>
+
+    <!-- ==================== INTERACTIVE RESULT PREVIEW SECTION ==================== -->
+    <section id="resultSection" class="hidden max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-2">
+      <!-- Loading Skeleton -->
+      <div id="resultLoading" class="hidden bg-white rounded-2xl border border-slate-200 shadow-card p-6 animate-pulse">
+        <div class="flex flex-col md:flex-row gap-6">
+          <div class="w-full md:w-72 aspect-video bg-slate-200 rounded-xl shrink-0"></div>
+          <div class="flex-1 space-y-3 py-1">
+            <div class="flex gap-2">
+              <div class="h-6 w-24 bg-slate-200 rounded-full"></div>
+              <div class="h-6 w-36 bg-slate-200 rounded-full"></div>
+            </div>
+            <div class="h-6 w-4/5 bg-slate-200 rounded"></div>
+            <div class="h-4 w-1/3 bg-slate-200 rounded"></div>
+            <div class="pt-3 space-y-2.5">
+              <div class="h-12 bg-slate-100 rounded-xl"></div>
+              <div class="h-12 bg-slate-100 rounded-xl"></div>
+              <div class="h-12 bg-slate-100 rounded-xl"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Populated Result Card -->
+      <div id="resultCard" class="hidden bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden animate-slide-up">
+        <div class="p-5 sm:p-7 flex flex-col md:flex-row gap-6 items-start">
+          <!-- Thumbnail + Duration Overlay -->
+          <div class="w-full md:w-72 shrink-0">
+            <div class="relative rounded-xl overflow-hidden bg-slate-900 aspect-video shadow-sm group">
+              <img id="resultThumb" src="" alt="Video thumbnail preview" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+              <span id="resultDuration" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/80 text-white text-xs font-bold tracking-wide">
+                00:00
+              </span>
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/65 backdrop-blur-sm text-white text-[11px] font-semibold flex items-center gap-1">
+                <i data-lucide="film" class="w-3 h-3"></i>
+                Preview Ready
+              </span>
+            </div>
+            <div id="offlineModeBadge" class="hidden mt-2.5 text-[11px] font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5">
+              <i data-lucide="wifi-off" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>Offline preview mode (mock data fallback active)</span>
+            </div>
+          </div>
+
+          <!-- Video Metadata & Quality Options -->
+          <div class="flex-1 w-full min-w-0">
+            <!-- Badges Row -->
+            <div class="flex flex-wrap items-center gap-2 mb-2.5">
+              <span id="resultPlatformBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-red-50 text-[#C62828] border border-red-200">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                <span id="resultPlatformName">YouTube</span>
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+                No Watermark Verified
+              </span>
+            </div>
+
+            <!-- Title & Author -->
+            <h2 id="resultTitle" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug line-clamp-2 mb-1.5">
+              Video Title
+            </h2>
+            <p class="text-sm text-slate-500 font-medium flex items-center gap-1.5 mb-5">
+              <i data-lucide="user-circle-2" class="w-4 h-4 text-slate-400"></i>
+              <span id="resultAuthor">Creator Name</span>
+            </p>
+
+            <!-- Quality Download List -->
+            <div id="qualityList" class="space-y-2.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3-STEP HOW TO DOWNLOAD SECTION ==================== -->
+    <section id="how-to-section" class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-12">
+      <div class="text-center max-w-2xl mx-auto mb-11">
+        <span class="inline-block px-3 py-1 rounded-full bg-red-50 text-[#C62828] text-xs font-extrabold uppercase tracking-wider mb-3">
+          Simple 3-Step Guide
+        </span>
+        <h2 id="howToHeading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
+          How to Download Videos Without Watermark
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Save single MP4 videos or crystal-clear MP3 audio in seconds directly from your browser.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Step 1 -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow relative">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-red-50 text-[#C62828] flex items-center justify-center">
+              <i data-lucide="copy" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">Step 01</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Copy the Video Link</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Open YouTube, Facebook, or TikTok, tap <strong>Share</strong> on any public single video or reel, and select <strong>Copy Link</strong>.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow relative">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-red-50 text-[#C62828] flex items-center justify-center">
+              <i data-lucide="clipboard-check" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">Step 02</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Paste &amp; Extract</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Click the white <strong>Paste</strong> button above and press <strong>Download</strong>. SnapNoMark instantly fetches clean watermark-free streams.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow relative">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-red-50 text-[#C62828] flex items-center justify-center">
+              <i data-lucide="hard-drive-download" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">Step 03</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Pick Quality &amp; Save</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Choose <strong>1080p Full HD</strong>, 720p, 480p MP4, or <strong>320kbps MP3</strong> audio and save the file straight to your device.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4-CARD WHY USE SNAPNOMARK GRID ==================== -->
+    <section class="bg-white border-y border-slate-200/80 py-14 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-11">
+          <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-extrabold uppercase tracking-wider mb-3">
+            Built For Speed &amp; Clarity
+          </span>
+          <h2 id="whyUseHeading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
+            Why Use SnapNoMark
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Engineered for effortless single-video downloads across mobile and desktop browsers.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Card 1 -->
+          <div class="rounded-2xl p-6 bg-slate-50 border border-slate-200/70 hover:border-[#C62828]/35 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+              <i data-lucide="eraser" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-1.5">Zero Watermarks</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Clean original video frames without distracting logos, username overlays, or SnapNoMark branding.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="rounded-2xl p-6 bg-slate-50 border border-slate-200/70 hover:border-[#C62828]/35 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-red-100 text-[#C62828] flex items-center justify-center mb-4">
+              <i data-lucide="monitor-play" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-1.5">1080p Full HD &amp; MP3</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Grab crisp 1080p Full HD MP4 video with synced audio or extract standalone 320kbps MP3 soundtracks.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="rounded-2xl p-6 bg-slate-50 border border-slate-200/70 hover:border-[#C62828]/35 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+              <i data-lucide="bolt" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-1.5">Lightning Extraction</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Dedicated single-video parsing delivers instant metadata previews and high-speed direct downloads.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="rounded-2xl p-6 bg-slate-50 border border-slate-200/70 hover:border-[#C62828]/35 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4">
+              <i data-lucide="smartphone" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-1.5">No App Required</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              100% browser-based on Chrome, Safari, Firefox, and Edge—no sign-ups, extensions, or installs needed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE FAQ ACCORDION ==================== -->
+    <section id="faq-section" class="max-w-3xl mx-auto px-4 sm:px-6 py-16">
+      <div class="text-center mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-red-50 text-[#C62828] text-xs font-extrabold uppercase tracking-wider mb-3">
+          Frequently Asked Questions
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Got Questions? We Have Answers
+        </h2>
+      </div>
+
+      <div class="space-y-3" id="faqAccordion">
+        <!-- FAQ 1 -->
+        <div class="accordion-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-open="true">
+          <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer" aria-expanded="true">
+            <span>Is SnapNoMark free to use without watermarks?</span>
+            <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-500 shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                Yes. SnapNoMark is completely free to use. All downloaded MP4 videos and MP3 audio tracks are delivered clean without any added SnapNoMark or platform watermarks.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="accordion-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-open="false">
+          <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer" aria-expanded="false">
+            <span>Which platforms and video formats are supported?</span>
+            <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-500 shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                SnapNoMark supports public single videos, Shorts, and Reels from YouTube, Facebook, and TikTok. You can download in 1080p Full HD MP4, 720p HD MP4, 480p SD MP4, or 320kbps MP3 audio.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="accordion-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-open="false">
+          <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer" aria-expanded="false">
+            <span>Why is there a 5-second wait for 1080p Full HD downloads?</span>
+            <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-500 shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                Muxing high-bitrate 1080p video and audio streams takes extra server bandwidth. A brief 5-second rewarded ad view keeps Full HD downloads 100% free with zero paywalls, while 720p, 480p, and 320kbps MP3 start immediately.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="accordion-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-open="false">
+          <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer" aria-expanded="false">
+            <span>Do I need to install an app or browser extension?</span>
+            <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-500 shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                No installation is necessary. SnapNoMark runs seamlessly in Chrome, Safari, Firefox, and Edge across Windows, macOS, Android, and iPhone.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="accordion-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-open="false">
+          <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer" aria-expanded="false">
+            <span>Does SnapNoMark store my downloaded videos or history?</span>
+            <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-500 shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                Never. All extraction requests are processed on the fly, and we do not keep copies of downloaded media or track personal browsing histories.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CLEAN FOOTER ==================== -->
+  <footer class="bg-slate-900 text-slate-300 pt-12 pb-8 px-4 sm:px-6 mt-auto">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+        <!-- Brand Info -->
+        <div class="md:col-span-2">
+          <a href="#top" class="inline-flex items-center gap-2.5 mb-3">
+            <span class="w-8 h-8 rounded-full bg-[#C62828] flex items-center justify-center text-white">
+              <i data-lucide="download" class="w-4 h-4 stroke-[2.4]"></i>
+            </span>
+            <span class="text-lg font-extrabold text-white">
+              Snap<span class="text-[#EF5350]">NoMark</span>
+            </span>
+          </a>
+          <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+            Fast, free online single-video downloader for YouTube, Facebook, and TikTok without watermarks. Built for personal archiving and offline playback.
+          </p>
+        </div>
+
+        <!-- Downloaders -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Downloaders</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button type="button" data-nav-platform="youtube" class="nav-platform-btn hover:text-white transition-colors cursor-pointer">YouTube Downloader</button></li>
+            <li><button type="button" data-nav-platform="facebook" class="nav-platform-btn hover:text-white transition-colors cursor-pointer">Facebook Downloader</button></li>
+            <li><button type="button" data-nav-platform="tiktok" class="nav-platform-btn hover:text-white transition-colors cursor-pointer">TikTok No-Watermark</button></li>
+          </ul>
+        </div>
+
+        <!-- Resources -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Resources</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#how-to-section" class="hover:text-white transition-colors">How to Download</a></li>
+            <li><a href="#faq-section" class="hover:text-white transition-colors">FAQ &amp; Help</a></li>
+            <li><button type="button" id="disclaimerBtn" class="hover:text-white transition-colors cursor-pointer">Terms &amp; Fair Use</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>&copy; 2026 SnapNoMark (snapnomark.com). All rights reserved.</p>
+        <p>Please respect creator copyrights and download only content you have permission to save.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 1080p REWARDED AD GATE MODAL ==================== -->
+  <div
+    id="rewardedAdModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="adModalTitle"
+  >
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-slide-up">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-[#C62828]/10 text-[#C62828] flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </span>
+          <div>
+            <h3 id="adModalTitle" class="text-sm font-extrabold text-slate-900">Unlock 1080p Full HD</h3>
+            <p class="text-[11px] text-slate-500 font-medium">Sponsored preview supports free HD servers</p>
+          </div>
+        </div>
+        <button type="button" id="closeAdModalBtn" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 space-y-4">
+        <!-- Countdown Status & Progress Bar -->
+        <div>
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span id="adCountdownLabel" class="text-slate-700">Preparing 1080p Full HD stream...</span>
+            <span id="adTimerBadge" class="px-2 py-0.5 rounded-full bg-red-50 text-[#C62828]">5s</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="adProgressBar" class="h-full bg-[#C62828] rounded-full transition-all duration-1000 ease-linear" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Video / Banner Ad Slot -->
+        <div class="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-5 relative overflow-hidden">
+          <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/15 text-white/90 mb-3">
+            Sponsored Ad Slot
+          </span>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-[#C62828] flex items-center justify-center shrink-0 relative">
+              <span class="absolute inset-0 rounded-xl bg-[#C62828] pulse-ring"></span>
+              <i data-lucide="play" class="w-5 h-5 fill-white relative z-10"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="font-bold text-sm leading-snug">CloudEdit Studio — Fast Online Video Trimmer</p>
+              <p class="text-xs text-slate-300 mt-1">Cut, compress, and convert your downloaded MP4 clips in seconds.</p>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+            <span>Ad • 1080p High-Bitrate Muxer</span>
+            <span id="adSlotStatus" class="text-emerald-400 font-semibold">Reward active</span>
+          </div>
+        </div>
+
+        <!-- Action Button (Locked -> Green Unlocked) -->
+        <button
+          type="button"
+          id="confirm1080pBtn"
+          disabled
+          class="w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all bg-slate-200 text-slate-500 cursor-not-allowed"
+        >
+          <span id="confirm1080pIconSlot" class="inline-flex items-center"><i data-lucide="lock" class="w-4 h-4"></i></span>
+          <span id="confirm1080pText">Wait 5s to Download 1080p</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0" aria-live="polite"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Platform theme & text configuration
+      const PLATFORM_CONFIG = {
+        all: {
+          key: 'all',
+          name: 'All-in-One',
+          title: 'Video Downloader',
+          subtitle: 'Download single videos without watermark from YouTube, Facebook, and TikTok online',
+          placeholder: 'Paste YouTube, Facebook, or TikTok video link here...',
+          accentHex: '#C62828',
+          pillActiveTextClass: 'text-[#C62828]',
+          btnTextClass: 'text-[#C62828]'
+        },
+        youtube: {
+          key: 'youtube',
+          name: 'YouTube',
+          title: 'YouTube Video Downloader',
+          subtitle: 'Save single YouTube videos & Shorts in 1080p Full HD MP4 or 320kbps MP3 audio',
+          placeholder: 'Paste YouTube watch, youtu.be, or Shorts link here...',
+          accentHex: '#B71C1C',
+          pillActiveTextClass: 'text-[#B71C1C]',
+          btnTextClass: 'text-[#B71C1C]'
+        },
+        facebook: {
+          key: 'facebook',
+          name: 'Facebook',
+          title: 'Facebook Video Downloader',
+          subtitle: 'Download public Facebook videos and Reels in crisp HD MP4 without watermark',
+          placeholder: 'Paste Facebook video, watch, or Reel link here...',
+          accentHex: '#1877F2',
+          pillActiveTextClass: 'text-[#1877F2]',
+          btnTextClass: 'text-[#1877F2]'
+        },
+        tiktok: {
+          key: 'tiktok',
+          name: 'TikTok',
+          title: 'TikTok No-Watermark Downloader',
+          subtitle: 'Download clean TikTok videos without the bouncing logo or username watermark',
+          placeholder: 'Paste TikTok video or vm.tiktok.com link here...',
+          accentHex: '#111827',
+          pillActiveTextClass: 'text-[#111827]',
+          btnTextClass: 'text-[#111827]'
+        }
+      };
+
+      // UI localization strings for the interactive language selector
+      const I18N = {
+        en: {
+          label: 'English',
+          paste: 'Paste',
+          download: 'Download',
+          trySample: 'Try sample:',
+          howToHeading: 'How to Download Videos Without Watermark',
+          whyUseHeading: 'Why Use SnapNoMark',
+          allTitle: 'Video Downloader',
+          allSubtitle: 'Download single videos without watermark from YouTube, Facebook, and TikTok online'
+        },
+        km: {
+          label: 'ភាសាខ្មែរ',
+          paste: 'បិទភ្ជាប់',
+          download: 'ទាញយក',
+          trySample: 'សាកល្បងតំណ៖',
+          howToHeading: 'របៀបទាញយកវីដេអូដោយគ្មាន Watermark',
+          whyUseHeading: 'ហេតុអ្វីត្រូវប្រើ SnapNoMark',
+          allTitle: 'កម្មវិធីទាញយកវីដេអូ',
+          allSubtitle: 'ទាញយកវីដេអូទោលដោយគ្មាន Watermark ពី YouTube, Facebook និង TikTok តាមអ៊ីនធឺណិត'
+        },
+        es: {
+          label: 'Español',
+          paste: 'Pegar',
+          download: 'Descargar',
+          trySample: 'Probar ejemplo:',
+          howToHeading: 'Cómo descargar videos sin marca de agua',
+          whyUseHeading: 'Por qué usar SnapNoMark',
+          allTitle: 'Descargador de Videos',
+          allSubtitle: 'Descarga videos individuales sin marca de agua de YouTube, Facebook y TikTok en línea'
+        },
+        fr: {
+          label: 'Français',
+          paste: 'Coller',
+          download: 'Télécharger',
+          trySample: 'Tester un exemple :',
+          howToHeading: 'Comment télécharger des vidéos sans filigrane',
+          whyUseHeading: 'Pourquoi choisir SnapNoMark',
+          allTitle: 'Téléchargeur Vidéo',
+          allSubtitle: 'Téléchargez des vidéos uniques sans filigrane depuis YouTube, Facebook et TikTok en ligne'
+        },
+        vi: {
+          label: 'Tiếng Việt',
+          paste: 'Dán',
+          download: 'Tải xuống',
+          trySample: 'Thử mẫu:',
+          howToHeading: 'Cách tải video không có logo mờ',
+          whyUseHeading: 'Tại sao chọn SnapNoMark',
+          allTitle: 'Trình Tải Video',
+          allSubtitle: 'Tải video đơn lẻ không dính logo từ YouTube, Facebook và TikTok trực tuyến'
+        }
+      };
+
+      // State
+      let activePlatform = 'all';
+      let currentLang = 'en';
+      let currentVideoData = null;
+      let isOfflineFallback = false;
+      let adTimerInterval = null;
+      let pending1080pUrl = '';
+
+      // DOM Elements
+      const heroSection = document.getElementById('heroSection');
+      const heroTitle = document.getElementById('heroTitle');
+      const heroSubtitle = document.getElementById('heroSubtitle');
+      const videoUrlInput = document.getElementById('videoUrlInput');
+      const clearInputBtn = document.getElementById('clearInputBtn');
+      const pasteBtn = document.getElementById('pasteBtn');
+      const pasteBtnText = document.getElementById('pasteBtnText');
+      const submitDownloadBtn = document.getElementById('submitDownloadBtn');
+      const submitBtnText = document.getElementById('submitBtnText');
+      const submitBtnIconSlot = document.getElementById('submitBtnIconSlot');
+      const highlightAudioIcon = document.getElementById('highlightAudioIcon');
+      const downloadForm = document.getElementById('downloadForm');
+
+      const trySampleLabel = document.getElementById('trySampleLabel');
+      const howToHeading = document.getElementById('howToHeading');
+      const whyUseHeading = document.getElementById('whyUseHeading');
+
+      const langDropdownWrapper = document.getElementById('langDropdownWrapper');
+      const langDropdownBtn = document.getElementById('langDropdownBtn');
+      const langDropdownMenu = document.getElementById('langDropdownMenu');
+      const currentLangLabel = document.getElementById('currentLangLabel');
+      const langChevron = document.getElementById('langChevron');
+
+      const resultSection = document.getElementById('resultSection');
+      const resultLoading = document.getElementById('resultLoading');
+      const resultCard = document.getElementById('resultCard');
+      const resultThumb = document.getElementById('resultThumb');
+      const resultDuration = document.getElementById('resultDuration');
+      const resultPlatformBadge = document.getElementById('resultPlatformBadge');
+      const resultPlatformName = document.getElementById('resultPlatformName');
+      const resultTitle = document.getElementById('resultTitle');
+      const resultAuthor = document.getElementById('resultAuthor');
+      const qualityList = document.getElementById('qualityList');
+      const offlineModeBadge = document.getElementById('offlineModeBadge');
+
+      const rewardedAdModal = document.getElementById('rewardedAdModal');
+      const closeAdModalBtn = document.getElementById('closeAdModalBtn');
+      const adCountdownLabel = document.getElementById('adCountdownLabel');
+      const adTimerBadge = document.getElementById('adTimerBadge');
+      const adProgressBar = document.getElementById('adProgressBar');
+      const confirm1080pBtn = document.getElementById('confirm1080pBtn');
+      const confirm1080pIconSlot = document.getElementById('confirm1080pIconSlot');
+      const confirm1080pText = document.getElementById('confirm1080pText');
+      const adSlotStatus = document.getElementById('adSlotStatus');
+      const toastContainer = document.getElementById('toastContainer');
+
+      // Generate crisp offline-safe SVG data-URI thumbnail per platform
+      function createSvgThumbnail(platform, title) {
+        const themes = {
+          youtube: { bg1: '#991B1B', bg2: '#EF4444', tag: 'YOUTUBE HD', icon: '▶' },
+          facebook: { bg1: '#1E3A8A', bg2: '#2563EB', tag: 'FACEBOOK REEL', icon: '▶' },
+          tiktok: { bg1: '#0F172A', bg2: '#334155', tag: 'TIKTOK CLEAN', icon: '♪' }
+        };
+        const t = themes[platform] || themes.youtube;
+        const safeTitle = String(title || 'Video Preview').slice(0, 40).replace(/[<>&"']/g, '');
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${t.bg1}"/>
+              <stop offset="100%" stop-color="${t.bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="360" fill="url(#g)"/>
+          <circle cx="540" cy="70" r="90" fill="rgba(255,255,255,0.08)"/>
+          <circle cx="90" cy="300" r="110" fill="rgba(255,255,255,0.06)"/>
+          <circle cx="320" cy="165" r="42" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>
+          <text x="320" y="177" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="bold">${t.icon}</text>
+          <text x="320" y="248" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-family="sans-serif" font-size="16" font-weight="700" letter-spacing="2">${t.tag}</text>
+          <text x="320" y="276" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-family="sans-serif" font-size="14">${safeTitle}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      // Toast Notification Utility
+      function showToast(message, type = 'info') {
+        const styles = {
+          success: { bg: 'bg-emerald-600', icon: 'check-circle-2' },
+          error: { bg: 'bg-rose-600', icon: 'alert-circle' },
+          warning: { bg: 'bg-amber-600', icon: 'alert-triangle' },
+          info: { bg: 'bg-slate-900', icon: 'info' }
+        };
+        const cfg = styles[type] || styles.info;
+
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto ${cfg.bg} text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-semibold animate-slide-up`;
+        toast.innerHTML = `
+          <i data-lucide="${cfg.icon}" class="w-4 h-4 shrink-0"></i>
+          <span class="flex-1 leading-snug">${escapeHtml(message)}</span>
+        `;
+        toastContainer.appendChild(toast);
+        lucide.createIcons();
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          toast.style.transition = 'all 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 3400);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Detect platform from URL
+      function detectPlatform(url) {
+        const lower = url.toLowerCase();
+        if (lower.includes('youtube.com') || lower.includes('youtu.be')) return 'youtube';
+        if (lower.includes('facebook.com') || lower.includes('fb.watch') || lower.includes('fb.com')) return 'facebook';
+        if (lower.includes('tiktok.com') || lower.includes('vm.tiktok')) return 'tiktok';
+        return activePlatform !== 'all' ? activePlatform : 'youtube';
+      }
+
+      // Switch Platform Pill & Accent Color
+      function setPlatform(platformKey, options = {}) {
+        const cfg = PLATFORM_CONFIG[platformKey] || PLATFORM_CONFIG.all;
+        activePlatform = cfg.key;
+
+        // Update hero background color
+        heroSection.style.backgroundColor = cfg.accentHex;
+
+        // Update title & subtitle (respect language when 'all' is selected)
+        const langPack = I18N[currentLang] || I18N.en;
+        if (cfg.key === 'all') {
+          heroTitle.textContent = langPack.allTitle;
+          heroSubtitle.textContent = langPack.allSubtitle;
+        } else {
+          heroTitle.textContent = cfg.title;
+          heroSubtitle.textContent = cfg.subtitle;
+        }
+        videoUrlInput.placeholder = cfg.placeholder;
+
+        // Update download button text color & highlight icon color
+        submitDownloadBtn.style.color = cfg.accentHex;
+        highlightAudioIcon.style.color = cfg.accentHex;
+
+        // Update pill styles
+        document.querySelectorAll('.platform-pill').forEach((pill) => {
+          const isMatch = pill.dataset.platform === cfg.key;
+          pill.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          if (isMatch) {
+            pill.className = 'platform-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-white shadow-sm cursor-pointer flex items-center gap-1.5';
+            pill.style.color = cfg.accentHex;
+          } else {
+            pill.className = 'platform-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-white/90 hover:text-white hover:bg-white/10 cursor-pointer flex items-center gap-1.5';
+            pill.style.color = '';
+          }
+        });
+
+        if (options.scrollToHero) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      // Update Clear X button visibility
+      function syncClearBtn() {
+        if (videoUrlInput.value.trim().length > 0) {
+          clearInputBtn.classList.remove('hidden');
+        } else {
+          clearInputBtn.classList.add('hidden');
+        }
+      }
+
+      videoUrlInput.addEventListener('input', syncClearBtn);
+
+      clearInputBtn.addEventListener('click', () => {
+        videoUrlInput.value = '';
+        syncClearBtn();
+        videoUrlInput.focus();
+      });
+
+      // Clipboard Paste Button
+      pasteBtn.addEventListener('click', async () => {
+        if (!navigator.clipboard || !navigator.clipboard.readText) {
+          showToast('Clipboard access requires HTTPS or a supported browser. Paste manually with Ctrl+V.', 'warning');
+          videoUrlInput.focus();
+          return;
+        }
+        try {
+          const text = await navigator.clipboard.readText();
+          if (text && text.trim()) {
+            videoUrlInput.value = text.trim();
+            syncClearBtn();
+            showToast('Link pasted from clipboard!', 'success');
+          } else {
+            showToast('Your clipboard is empty.', 'warning');
+          }
+        } catch (err) {
+          showToast('Clipboard permission denied. Please press Ctrl+V / Cmd+V in the box.', 'warning');
+          videoUrlInput.focus();
+        }
+      });
+
+      // Platform Pill Listeners
+      document.querySelectorAll('.platform-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          setPlatform(pill.dataset.platform);
+        });
+      });
+
+      // Header & Footer Platform Nav Links
+      document.querySelectorAll('.nav-platform-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = btn.dataset.navPlatform;
+          setPlatform(p, { scrollToHero: true });
+          showToast(`Switched to ${PLATFORM_CONFIG[p].name} Downloader`, 'info');
+        });
+      });
+
+      // Quick Sample Test Links
+      document.querySelectorAll('.sample-link-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const url = btn.dataset.sampleUrl;
+          const p = btn.dataset.samplePlatform;
+          videoUrlInput.value = url;
+          syncClearBtn();
+          setPlatform(p);
+          showToast(`Loaded sample ${PLATFORM_CONFIG[p].name} link`, 'info');
+          fetchVideoInfo(url, { allowSampleFallback: true });
+        });
+      });
+
+      // Language Dropdown Logic
+      function toggleLangMenu(forceState) {
+        const isHidden = langDropdownMenu.classList.contains('hidden');
+        const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
+        langDropdownMenu.classList.toggle('hidden', !shouldOpen);
+        langDropdownBtn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+        langChevron.style.transform = shouldOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+
+      langDropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleLangMenu();
+      });
+
+      document.querySelectorAll('.lang-option').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          const lang = opt.dataset.lang;
+          const pack = I18N[lang] || I18N.en;
+          currentLang = lang;
+          currentLangLabel.textContent = pack.label;
+          pasteBtnText.textContent = pack.paste;
+          submitBtnText.textContent = pack.download;
+          trySampleLabel.textContent = pack.trySample;
+          howToHeading.textContent = pack.howToHeading;
+          whyUseHeading.textContent = pack.whyUseHeading;
+
+          if (activePlatform === 'all') {
+            heroTitle.textContent = pack.allTitle;
+            heroSubtitle.textContent = pack.allSubtitle;
+          }
+
+          document.querySelectorAll('.lang-option').forEach((item) => {
+            const active = item.dataset.lang === lang;
+            item.classList.toggle('text-[#C62828]', active);
+            item.classList.toggle('bg-red-50/50', active);
+            item.classList.toggle('text-slate-700', !active);
+          });
+
+          toggleLangMenu(false);
+          showToast(`Language set to ${pack.label}`, 'success');
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!langDropdownWrapper.contains(e.target)) {
+          toggleLangMenu(false);
+        }
+      });
+
+      // Build Mock Preview Data (Offline Fallback)
+      function buildMockData(url) {
+        const platform = detectPlatform(url);
+        const mockMeta = {
+          youtube: {
+            platform: 'youtube',
+            platformLabel: 'YouTube',
+            title: 'Cinematic Mountain FPV Drone Flight — 4K HDR Showcase',
+            author: '@AeroVisionStudio',
+            duration: '04:18'
+          },
+          facebook: {
+            platform: 'facebook',
+            platformLabel: 'Facebook',
+            title: 'Street Food Masterclass: Crispy Night Market Dumplings',
+            author: 'Daily Taste Reels',
+            duration: '01:24'
+          },
+          tiktok: {
+            platform: 'tiktok',
+            platformLabel: 'TikTok',
+            title: '30-Second Desk Setup Transformation & Minimalist Lighting',
+            author: '@workspace.craft',
+            duration: '00:34'
+          }
+        };
+
+        const chosen = mockMeta[platform] || mockMeta.youtube;
+        return {
+          url,
+          platform: chosen.platform,
+          platformLabel: chosen.platformLabel,
+          title: chosen.title,
+          author: chosen.author,
+          duration: chosen.duration,
+          thumbnail: createSvgThumbnail(chosen.platform, chosen.title),
+          formats: [
+            { quality: '1080', label: '1080p Full HD', ext: 'MP4', size: '48.6 MB', badge: 'Full HD • Free Ad', requiresAd: true },
+            { quality: '720', label: '720p HD', ext: 'MP4', size: '24.1 MB', badge: 'Instant', requiresAd: false },
+            { quality: '480', label: '480p SD', ext: 'MP4', size: '13.4 MB', badge: 'Data Saver', requiresAd: false },
+            { quality: 'mp3', label: '320kbps Audio', ext: 'MP3', size: '5.8 MB', badge: 'High Quality', requiresAd: false }
+          ]
+        };
+      }
+
+      // Fetch /api/info with graceful fallback
+      async function fetchVideoInfo(rawUrl, options = {}) {
+        const url = rawUrl.trim();
+        if (!url) {
+          showToast('Please paste a valid YouTube, Facebook, or TikTok URL.', 'error');
+          videoUrlInput.focus();
+          return;
+        }
+
+        try {
+          new URL(url);
+        } catch (_) {
+          showToast('That does not look like a valid URL (must start with http:// or https://).', 'error');
+          videoUrlInput.focus();
+          return;
+        }
+
+        // Loading UI
+        resultSection.classList.remove('hidden');
+        resultLoading.classList.remove('hidden');
+        resultCard.classList.add('hidden');
+        submitDownloadBtn.disabled = true;
+        submitBtnIconSlot.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 stroke-[2.4] animate-spin"></i>';
+        lucide.createIcons();
+
+        resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        let data = null;
+        isOfflineFallback = false;
+
+        try {
+          if (window.location.protocol === 'file:') {
+            const offlineErr = new Error('Offline file protocol');
+            offlineErr.isOffline = true;
+            throw offlineErr;
+          }
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 30000);
+          const response = await fetch('/api/info', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url }),
+            signal: controller.signal
+          });
+          clearTimeout(timeoutId);
+
+          if (!response.ok) {
+            let serverMsg = `Request failed (${response.status})`;
+            try {
+              const errJson = await response.json();
+              if (errJson && errJson.error) serverMsg = errJson.error;
+            } catch (_) {}
+            const apiErr = new Error(serverMsg);
+            apiErr.status = response.status;
+            // 404/405/502/503 typically mean no backend API is running (static server)
+            apiErr.isOffline = [404, 405, 502, 503].includes(response.status);
+            throw apiErr;
+          }
+          const json = await response.json();
+          if (!json || !json.title) {
+            throw new Error('Invalid API payload');
+          }
+          data = normalizeApiData(json, url);
+        } catch (err) {
+          if (err.isOffline || err.name === 'TypeError' || options.allowSampleFallback) {
+            // Graceful offline / static-preview / sample demo fallback
+            await new Promise((r) => setTimeout(r, 350));
+            data = buildMockData(url);
+            isOfflineFallback = true;
+          } else {
+            resultLoading.classList.add('hidden');
+            resultSection.classList.add('hidden');
+            showToast(err.name === 'AbortError' ? 'Extraction timed out. Please try again.' : err.message, 'error');
+            submitDownloadBtn.disabled = false;
+            submitBtnIconSlot.innerHTML = '<i data-lucide="download" class="w-5 h-5 stroke-[2.4]"></i>';
+            lucide.createIcons();
+            return;
+          }
+        }
+
+        currentVideoData = data;
+        renderResultCard(data);
+
+        submitDownloadBtn.disabled = false;
+        submitBtnIconSlot.innerHTML = '<i data-lucide="download" class="w-5 h-5 stroke-[2.4]"></i>';
+        lucide.createIcons();
+      }
+
+      function normalizeApiData(json, url) {
+        const platform = (json.platform || detectPlatform(url)).toLowerCase();
+        const labelMap = { youtube: 'YouTube', facebook: 'Facebook', tiktok: 'TikTok' };
+        return {
+          url,
+          platform,
+          platformLabel: json.platformLabel || labelMap[platform] || 'Video',
+          title: json.title,
+          author: json.author || json.uploader || 'Verified Creator',
+          duration: json.duration || '02:15',
+          thumbnail: json.thumbnail || createSvgThumbnail(platform, json.title),
+          formats: Array.isArray(json.formats) && json.formats.length > 0
+            ? json.formats
+            : buildMockData(url).formats
+        };
+      }
+
+      // Render Result Preview Card
+      function renderResultCard(data) {
+        resultLoading.classList.add('hidden');
+        resultCard.classList.remove('hidden');
+
+        resultThumb.src = data.thumbnail;
+        resultThumb.onerror = () => {
+          resultThumb.src = createSvgThumbnail(data.platform, data.title);
+        };
+        resultDuration.textContent = data.duration;
+        resultTitle.textContent = data.title;
+        resultAuthor.textContent = data.author;
+        resultPlatformName.textContent = data.platformLabel;
+
+        // Style platform badge
+        const badgeStyles = {
+          youtube: 'bg-red-50 text-[#C62828] border-red-200',
+          facebook: 'bg-blue-50 text-[#1877F2] border-blue-200',
+          tiktok: 'bg-slate-100 text-slate-900 border-slate-300',
+          web: 'bg-slate-100 text-slate-700 border-slate-200'
+        };
+        const iconMap = {
+          youtube: 'youtube',
+          facebook: 'facebook',
+          tiktok: 'music-2',
+          web: 'globe'
+        };
+        resultPlatformBadge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${badgeStyles[data.platform] || badgeStyles.web}`;
+        resultPlatformBadge.innerHTML = `<i data-lucide="${iconMap[data.platform] || 'play'}" class="w-3.5 h-3.5"></i><span>${escapeHtml(data.platformLabel)}</span>`;
+
+        offlineModeBadge.classList.toggle('hidden', !isOfflineFallback);
+
+        // Render Quality Rows
+        qualityList.innerHTML = '';
+        data.formats.forEach((fmt) => {
+          const qualityVal = String(fmt.qualityKey || fmt.quality || '');
+          const is1080 = qualityVal === '1080' || Boolean(fmt.requiresAd);
+          const isAudio = (fmt.ext || '').toUpperCase() === 'MP3' || qualityVal.toLowerCase() === 'mp3';
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 hover:border-slate-300 bg-slate-50/70 transition-colors';
+
+          const iconName = isAudio ? 'music' : 'video';
+          const badgeClass = is1080
+            ? 'bg-red-50 text-[#C62828] border-red-200'
+            : isAudio
+              ? 'bg-purple-50 text-purple-700 border-purple-200'
+              : 'bg-slate-100 text-slate-700 border-slate-200';
+
+          const btnClass = is1080
+            ? 'bg-[#C62828] hover:bg-[#B71C1C] text-white shadow-sm'
+            : 'bg-slate-900 hover:bg-slate-800 text-white shadow-sm';
+
+          const btnLabel = is1080 ? 'Download 1080p' : `Download ${fmt.ext}`;
+
+          row.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 shrink-0">
+                <i data-lucide="${iconName}" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-sm text-slate-900">${escapeHtml(fmt.label)} ${escapeHtml(fmt.ext)}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${badgeClass}">${escapeHtml(fmt.badge || fmt.ext)}</span>
+                </div>
+                <p class="text-xs text-slate-500 font-medium mt-0.5">Est. size: ${escapeHtml(fmt.size || 'Auto')}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="quality-dl-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer ${btnClass}"
+              data-quality="${escapeHtml(qualityVal)}"
+              data-ext="${escapeHtml(fmt.ext)}"
+              data-ad="${is1080 ? 'true' : 'false'}"
+            >
+              <i data-lucide="${is1080 ? 'lock-open' : 'download'}" class="w-3.5 h-3.5"></i>
+              <span>${escapeHtml(btnLabel)}</span>
+            </button>
+          `;
+
+          row.querySelector('.quality-dl-btn').addEventListener('click', () => {
+            if (is1080) {
+              open1080pAdModal(data.url);
+            } else {
+              triggerDirectDownload(data.url, qualityVal, fmt.ext);
+            }
+          });
+
+          qualityList.appendChild(row);
+        });
+
+        lucide.createIcons();
+      }
+
+      // Form Submission
+      downloadForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        fetchVideoInfo(videoUrlInput.value);
+      });
+
+      // Trigger Direct Download (/api/download?url=...&quality=...)
+      function triggerDirectDownload(videoUrl, quality, ext) {
+        const endpoint = `/api/download?url=${encodeURIComponent(videoUrl)}&quality=${encodeURIComponent(quality)}`;
+
+        if (!isOfflineFallback && window.location.protocol !== 'file:') {
+          const anchor = document.createElement('a');
+          anchor.href = endpoint;
+          anchor.setAttribute('download', `snapnomark-${quality}.${(ext || 'mp4').toLowerCase()}`);
+          document.body.appendChild(anchor);
+          anchor.click();
+          anchor.remove();
+          showToast(`Preparing ${quality === 'mp3' ? '320kbps MP3' : quality + 'p MP4'} stream—your browser download will start shortly.`, 'success');
+        } else {
+          showToast('Demo preview only — paste a real public video link with the backend running to save to your device.', 'warning');
+        }
+      }
+
+      // 1080p Rewarded Ad Modal Logic (5-Second Countdown)
+      function open1080pAdModal(videoUrl) {
+        pending1080pUrl = videoUrl;
+        clearInterval(adTimerInterval);
+
+        let secondsLeft = 5;
+        rewardedAdModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+
+        // Reset locked state
+        confirm1080pBtn.disabled = true;
+        confirm1080pBtn.className = 'w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all bg-slate-200 text-slate-500 cursor-not-allowed';
+        confirm1080pIconSlot.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i>';
+        confirm1080pText.textContent = `Wait ${secondsLeft}s to Download 1080p`;
+        adCountdownLabel.textContent = 'Preparing 1080p Full HD stream...';
+        adTimerBadge.textContent = `${secondsLeft}s`;
+        adTimerBadge.className = 'px-2 py-0.5 rounded-full bg-red-50 text-[#C62828]';
+        adSlotStatus.textContent = 'Reward countdown running';
+        adSlotStatus.className = 'text-amber-300 font-semibold';
+        adProgressBar.style.transition = 'none';
+        adProgressBar.style.width = '0%';
+        lucide.createIcons();
+
+        // Kick off smooth progress bar on next frame
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            adProgressBar.style.transition = 'width 5s linear';
+            adProgressBar.style.width = '100%';
+          });
+        });
+
+        adTimerInterval = setInterval(() => {
+          secondsLeft -= 1;
+          if (secondsLeft > 0) {
+            adTimerBadge.textContent = `${secondsLeft}s`;
+            confirm1080pText.textContent = `Wait ${secondsLeft}s to Download 1080p`;
+          } else {
+            clearInterval(adTimerInterval);
+            unlock1080pButton();
+          }
+        }, 1000);
+      }
+
+      function unlock1080pButton() {
+        adTimerBadge.textContent = 'Ready';
+        adTimerBadge.className = 'px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700';
+        adCountdownLabel.textContent = '1080p Full HD unlocked!';
+        adSlotStatus.textContent = 'Reward verified';
+        adSlotStatus.className = 'text-emerald-400 font-semibold';
+
+        confirm1080pBtn.disabled = false;
+        confirm1080pBtn.className = 'w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all bg-emerald-600 hover:bg-emerald-700 text-white shadow-md cursor-pointer active:scale-[0.98]';
+        confirm1080pIconSlot.innerHTML = '<i data-lucide="download" class="w-4 h-4"></i>';
+        confirm1080pText.textContent = 'Download 1080p Full HD Now';
+        lucide.createIcons();
+      }
+
+      function close1080pAdModal() {
+        clearInterval(adTimerInterval);
+        rewardedAdModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      closeAdModalBtn.addEventListener('click', close1080pAdModal);
+      rewardedAdModal.addEventListener('click', (e) => {
+        if (e.target === rewardedAdModal) close1080pAdModal();
+      });
+
+      confirm1080pBtn.addEventListener('click', () => {
+        if (confirm1080pBtn.disabled) return;
+        const targetUrl = pending1080pUrl || (currentVideoData && currentVideoData.url) || '';
+        close1080pAdModal();
+        triggerDirectDownload(targetUrl, '1080', 'MP4');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!rewardedAdModal.classList.contains('hidden')) close1080pAdModal();
+          toggleLangMenu(false);
+        }
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.accordion-item');
+          const isOpen = item.getAttribute('data-open') === 'true';
+          const nextState = !isOpen;
+          item.setAttribute('data-open', nextState ? 'true' : 'false');
+          trigger.setAttribute('aria-expanded', nextState ? 'true' : 'false');
+        });
+      });
+
+      // Footer Terms & Fair Use toast
+      document.getElementById('disclaimerBtn').addEventListener('click', () => {
+        showToast('SnapNoMark supports personal offline saving of public, royalty-free, or authorized single videos only.', 'info');
+      });
+
+      // Initialize Icons & Default State
+      setPlatform('all');
+      lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
