@@ -2,6 +2,8 @@
 
 const express = require('express');
 const cors = require('cors');
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { execFile, spawn } = require('child_process');
 
@@ -9,6 +11,45 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 const ALLOWED_QUALITIES = new Set(['1080', '720', '480', 'mp3']);
+
+// Optional cookies support for cloud/datacenter IPs (e.g., YouTube bot checks on Render)
+let cookiesFilePath = null;
+if (process.env.YTDLP_COOKIES && process.env.YTDLP_COOKIES.trim()) {
+  try {
+    cookiesFilePath = path.join(os.tmpdir(), 'snapnomark-cookies.txt');
+    fs.writeFileSync(cookiesFilePath, process.env.YTDLP_COOKIES.trim() + '\n', { mode: 0o600 });
+  } catch (e) {
+    console.error('Failed to write YTDLP_COOKIES file:', e.message);
+    cookiesFilePath = null;
+  }
+}
+
+function getBaseYtDlpArgs() {
+  const args = ['--no-playlist', '--no-warnings', '--remote-components', 'ejs:github'];
+  if (cookiesFilePath) {
+    args.push('--cookies', cookiesFilePath);
+  }
+  return args;
+}
+
+function formatYtDlpError(rawMessage) {
+  const msg = String(rawMessage || '');
+  const lower = msg.toLowerCase();
+  if (lower.includes('sign in to confirm') || lower.includes('not a bot') || lower.includes('use --cookies')) {
+    return 'YouTube blocked this cloud server IP (bot check). Add YTDLP_COOKIES in Render Environment Variables, or try another link.';
+  }
+  if (lower.includes('private video') || lower.includes('login required') || lower.includes('sign in')) {
+    return 'This video is private or requires login.';
+  }
+  if (lower.includes('unsupported url')) {
+    return 'Unsupported URL. Please paste a public YouTube, Facebook, or TikTok video link.';
+  }
+  const errorLine = msg
+    .split(/\r?\n/)
+    .find((line) => line.includes('ERROR:')) || msg;
+  const cleaned = errorLine.replace(/^.*ERROR:\s*/i, '').trim();
+  return cleaned ? `Extraction failed: ${cleaned.slice(0, 160)}` : 'Unable to extract metadata for this URL. Ensure the video is public and supported.';
+}
 
 app.use(cors());
 app.use(express.json({ limit: '64kb' }));
@@ -134,7 +175,7 @@ function estimateFormatSize(formats, durationSeconds, targetHeight, fallbackKbps
  */
 function fetchYtDlpInfo(url) {
   return new Promise((resolve, reject) => {
-    const args = ['--dump-single-json', '--no-playlist', '--no-warnings', '--', url];
+    const args = ['--dump-single-json', ...getBaseYtDlpArgs(), '--', url];
     execFile('yt-dlp', args, { timeout: 30000, maxBuffer: 25 * 1024 * 1024 }, (err, stdout, stderr) => {
       if (err) {
         return reject(new Error(stderr ? stderr.trim() : err.message));
@@ -218,7 +259,7 @@ app.post('/api/info', async (req, res) => {
   } catch (err) {
     console.error('[/api/info] Extraction error:', err.message);
     return res.status(422).json({
-      error: 'Unable to extract metadata for this URL. Ensure the video is public and supported.'
+      error: formatYtDlpError(err.message)
     });
   }
 });
@@ -242,7 +283,7 @@ app.get('/api/download', (req, res) => {
   const ext = isAudio ? 'mp3' : 'mp4';
   const contentType = isAudio ? 'audio/mpeg' : 'video/mp4';
 
-  const args = ['--no-playlist', '--no-warnings'];
+  const args = getBaseYtDlpArgs();
   if (isAudio) {
     args.push('-x', '--audio-format', 'mp3', '--audio-quality', '0');
   } else {
