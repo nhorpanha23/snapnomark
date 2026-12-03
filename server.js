@@ -59,14 +59,17 @@ function isBotCheckError(rawMessage) {
 function formatYtDlpError(rawMessage) {
   const msg = String(rawMessage || '');
   const lower = msg.toLowerCase();
+  if (lower.includes('instagram') && (lower.includes('login') || lower.includes('rate-limit') || lower.includes('cookies'))) {
+    return 'Instagram requested login or rate-limited this server IP. Try a public Reel link or configure YTDLP_PROXY / YTDLP_COOKIES on the server.';
+  }
   if (isBotCheckError(msg)) {
-    return 'YouTube blocked this cloud server IP. Try a TikTok/Facebook link, or configure YTDLP_PROXY (residential proxy) on the server.';
+    return 'This cloud server IP was rate-limited by the platform. Try another public Instagram, Facebook, or TikTok link, or configure YTDLP_PROXY.';
   }
   if (lower.includes('private video') || lower.includes('login required') || lower.includes('sign in')) {
     return 'This video is private or requires login.';
   }
   if (lower.includes('unsupported url')) {
-    return 'Unsupported URL. Please paste a public YouTube, Facebook, or TikTok video link.';
+    return 'Unsupported URL. Please paste a public Instagram, Facebook, or TikTok video link.';
   }
   const errorLine = msg
     .split(/\r?\n/)
@@ -140,8 +143,8 @@ function detectPlatform(urlString, extractorHint = '') {
   }
   const hint = String(extractorHint).toLowerCase();
 
-  if (host.includes('youtube.com') || host.includes('youtu.be') || hint.includes('youtube')) {
-    return { platform: 'youtube', platformLabel: 'YouTube' };
+  if (host.includes('instagram.com') || host.includes('instagr.am') || hint.includes('instagram')) {
+    return { platform: 'instagram', platformLabel: 'Instagram' };
   }
   if (host.includes('facebook.com') || host.includes('fb.watch') || host.includes('fb.com') || hint.includes('facebook')) {
     return { platform: 'facebook', platformLabel: 'Facebook' };
