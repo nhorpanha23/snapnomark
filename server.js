@@ -12,7 +12,9 @@ const PORT = process.env.PORT || 3000;
 
 const ALLOWED_QUALITIES = new Set(['1080', '720', '480', 'mp3']);
 
-// Optional cookies support for cloud/datacenter IPs (e.g., YouTube bot checks on Render)
+// Optional proxy & cookies support for cloud/datacenter IPs (e.g., Render/AWS)
+const YTDLP_PROXY = process.env.YTDLP_PROXY ? process.env.YTDLP_PROXY.trim() : '';
+
 let cookiesFilePath = null;
 if (process.env.YTDLP_COOKIES && process.env.YTDLP_COOKIES.trim()) {
   try {
@@ -24,19 +26,41 @@ if (process.env.YTDLP_COOKIES && process.env.YTDLP_COOKIES.trim()) {
   }
 }
 
-function getBaseYtDlpArgs() {
+// Small bounded cache remembering which YouTube player_client succeeded for a URL
+const workingClientCache = new Map();
+function rememberWorkingClient(url, client) {
+  if (!client) return;
+  if (workingClientCache.size >= 200) {
+    const oldestKey = workingClientCache.keys().next().value;
+    workingClientCache.delete(oldestKey);
+  }
+  workingClientCache.set(url, client);
+}
+
+function getBaseYtDlpArgs(playerClient = null) {
   const args = ['--no-playlist', '--no-warnings', '--remote-components', 'ejs:github'];
+  if (YTDLP_PROXY) {
+    args.push('--proxy', YTDLP_PROXY);
+  }
   if (cookiesFilePath) {
     args.push('--cookies', cookiesFilePath);
   }
+  if (playerClient) {
+    args.push('--extractor-args', `youtube:player_client=${playerClient}`);
+  }
   return args;
+}
+
+function isBotCheckError(rawMessage) {
+  const lower = String(rawMessage || '').toLowerCase();
+  return lower.includes('sign in to confirm') || lower.includes('not a bot') || lower.includes('use --cookies');
 }
 
 function formatYtDlpError(rawMessage) {
   const msg = String(rawMessage || '');
   const lower = msg.toLowerCase();
-  if (lower.includes('sign in to confirm') || lower.includes('not a bot') || lower.includes('use --cookies')) {
-    return 'YouTube blocked this cloud server IP (bot check). Add YTDLP_COOKIES in Render Environment Variables, or try another link.';
+  if (isBotCheckError(msg)) {
+    return 'YouTube blocked this cloud server IP. Try a TikTok/Facebook link, or configure YTDLP_PROXY (residential proxy) on the server.';
   }
   if (lower.includes('private video') || lower.includes('login required') || lower.includes('sign in')) {
     return 'This video is private or requires login.';
@@ -173,9 +197,9 @@ function estimateFormatSize(formats, durationSeconds, targetHeight, fallbackKbps
 /**
  * Run yt-dlp metadata extraction asynchronously without shell invocation.
  */
-function fetchYtDlpInfo(url) {
+function runYtDlpJson(url, playerClient = null) {
   return new Promise((resolve, reject) => {
-    const args = ['--dump-single-json', ...getBaseYtDlpArgs(), '--', url];
+    const args = ['--dump-single-json', ...getBaseYtDlpArgs(playerClient), '--', url];
     execFile('yt-dlp', args, { timeout: 30000, maxBuffer: 25 * 1024 * 1024 }, (err, stdout, stderr) => {
       if (err) {
         return reject(new Error(stderr ? stderr.trim() : err.message));
@@ -188,6 +212,32 @@ function fetchYtDlpInfo(url) {
       }
     });
   });
+}
+
+async function fetchYtDlpInfo(url) {
+  const isYouTube = detectPlatform(url).platform === 'youtube';
+  const clientsToTry = isYouTube && !cookiesFilePath
+    ? [null, 'android_vr', 'tv_embedded', 'ios']
+    : [null];
+
+  let lastError = null;
+  for (const client of clientsToTry) {
+    try {
+      const info = await runYtDlpJson(url, client);
+      if (client) {
+        rememberWorkingClient(url, client);
+      } else {
+        workingClientCache.delete(url);
+      }
+      return info;
+    } catch (err) {
+      lastError = err;
+      if (!isYouTube || !isBotCheckError(err.message)) {
+        throw err;
+      }
+    }
+  }
+  throw lastError;
 }
 
 /**
@@ -283,7 +333,8 @@ app.get('/api/download', (req, res) => {
   const ext = isAudio ? 'mp3' : 'mp4';
   const contentType = isAudio ? 'audio/mpeg' : 'video/mp4';
 
-  const args = getBaseYtDlpArgs();
+  const cachedClient = workingClientCache.get(validUrl) || null;
+  const args = getBaseYtDlpArgs(cachedClient);
   if (isAudio) {
     args.push('-x', '--audio-format', 'mp3', '--audio-quality', '0');
   } else {
