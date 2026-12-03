@@ -38,7 +38,7 @@ function rememberWorkingClient(url, client) {
 }
 
 function getBaseYtDlpArgs(playerClient = null) {
-  const args = ['--no-playlist', '--no-warnings', '--remote-components', 'ejs:github'];
+  const args = ['-4', '--no-playlist', '--no-warnings', '--remote-components', 'ejs:github'];
   if (YTDLP_PROXY) {
     args.push('--proxy', YTDLP_PROXY);
   }
@@ -217,7 +217,7 @@ function runYtDlpJson(url, playerClient = null) {
 async function fetchYtDlpInfo(url) {
   const isYouTube = detectPlatform(url).platform === 'youtube';
   const clientsToTry = isYouTube && !cookiesFilePath
-    ? [null, 'android_vr', 'tv_embedded', 'ios']
+    ? [null, 'android_vr', 'mweb']
     : [null];
 
   let lastError = null;
@@ -232,7 +232,7 @@ async function fetchYtDlpInfo(url) {
       return info;
     } catch (err) {
       lastError = err;
-      if (!isYouTube || !isBotCheckError(err.message)) {
+      if (!isYouTube) {
         throw err;
       }
     }
@@ -332,73 +332,105 @@ app.get('/api/download', (req, res) => {
   const isAudio = quality === 'mp3';
   const ext = isAudio ? 'mp3' : 'mp4';
   const contentType = isAudio ? 'audio/mpeg' : 'video/mp4';
+  const isYouTube = detectPlatform(validUrl).platform === 'youtube';
 
-  const cachedClient = workingClientCache.get(validUrl) || null;
-  const args = getBaseYtDlpArgs(cachedClient);
-  if (isAudio) {
-    args.push('-x', '--audio-format', 'mp3', '--audio-quality', '0');
-  } else {
-    const formatSelector = `bestvideo[height<=${quality}][ext=mp4]+bestaudio[ext=m4a]/best[height<=${quality}][ext=mp4]/best`;
-    args.push(
-      '-f',
-      formatSelector,
-      '--merge-output-format',
-      'mp4',
-      '--ppa',
-      'Merger+ffmpeg:-movflags frag_keyframe+empty_moov'
-    );
-  }
-  args.push('-o', '-', '--', validUrl);
-
-  const ytdlpProcess = spawn('yt-dlp', args, { stdio: ['ignore', 'pipe', 'pipe'] });
-  let headersSentForStream = false;
-  let stderrOutput = '';
-
-  res.setHeader('Content-Disposition', `attachment; filename="snapnomark-${quality}.${ext}"`);
-  res.setHeader('Content-Type', contentType);
-  res.setHeader('Cache-Control', 'no-store');
-
-  ytdlpProcess.stdout.on('data', () => {
-    headersSentForStream = true;
-  });
-
-  ytdlpProcess.stdout.pipe(res);
-
-  ytdlpProcess.stderr.on('data', (chunk) => {
-    if (stderrOutput.length < 4096) {
-      stderrOutput += chunk.toString();
+  function buildDownloadArgs(playerClient) {
+    const args = getBaseYtDlpArgs(playerClient);
+    if (isAudio) {
+      args.push('-x', '--audio-format', 'mp3', '--audio-quality', '0');
+    } else {
+      const formatSelector =
+        `bestvideo[height<=?${quality}][vcodec^=avc1]+bestaudio[acodec^=mp4a]/` +
+        `best[height<=?${quality}][vcodec!=?none][acodec!=?none][ext=mp4]/` +
+        `bestvideo[height<=?${quality}][ext=mp4]+bestaudio/` +
+        `bestvideo[height<=?${quality}]+bestaudio/` +
+        `best[vcodec!=?none][acodec!=?none]/best[vcodec!=?none]/best`;
+      args.push(
+        '-f',
+        formatSelector,
+        '--merge-output-format',
+        'mp4',
+        '--ppa',
+        'Merger+ffmpeg:-movflags frag_keyframe+empty_moov'
+      );
     }
-  });
+    args.push('-o', '-', '--', validUrl);
+    return args;
+  }
+
+  let activeChild = null;
+  let clientAborted = false;
 
   const killChildOnAbort = () => {
-    if (!res.writableEnded && ytdlpProcess && !ytdlpProcess.killed) {
-      ytdlpProcess.kill('SIGKILL');
+    clientAborted = true;
+    if (!res.writableEnded && activeChild && !activeChild.killed) {
+      activeChild.kill('SIGKILL');
     }
   };
 
   req.on('close', killChildOnAbort);
   res.on('close', killChildOnAbort);
 
-  ytdlpProcess.on('error', (err) => {
-    console.error('[/api/download] Spawn error:', err.message);
-    if (!res.headersSent && !headersSentForStream) {
-      res.status(500).json({ error: 'Failed to launch video extraction process.' });
-    } else if (!res.writableEnded) {
-      res.end();
-    }
-  });
+  function startStream(playerClient, canRetryFallback) {
+    if (clientAborted || res.writableEnded) return;
 
-  ytdlpProcess.on('close', (code) => {
-    if (code !== 0 && code !== null) {
-      console.error(`[/api/download] yt-dlp exited with code ${code}: ${stderrOutput.trim()}`);
-      if (!res.headersSent && !headersSentForStream) {
-        return res.status(500).json({ error: 'Video download failed during stream extraction.' });
+    const ytdlpProcess = spawn('yt-dlp', buildDownloadArgs(playerClient), { stdio: ['ignore', 'pipe', 'pipe'] });
+    activeChild = ytdlpProcess;
+    let headersSentForStream = false;
+    let stderrOutput = '';
+
+    ytdlpProcess.stdout.on('data', (chunk) => {
+      if (clientAborted || res.writableEnded) return;
+      if (!headersSentForStream) {
+        headersSentForStream = true;
+        res.setHeader('Content-Disposition', `attachment; filename="snapnomark-${quality}.${ext}"`);
+        res.setHeader('Content-Type', contentType);
+        res.setHeader('Cache-Control', 'no-store');
       }
-    }
-    if (!res.writableEnded) {
-      res.end();
-    }
-  });
+      if (!res.write(chunk)) {
+        ytdlpProcess.stdout.pause();
+        res.once('drain', () => ytdlpProcess.stdout.resume());
+      }
+    });
+
+    ytdlpProcess.stderr.on('data', (chunk) => {
+      if (stderrOutput.length < 4096) {
+        stderrOutput += chunk.toString();
+      }
+    });
+
+    ytdlpProcess.on('error', (err) => {
+      console.error('[/api/download] Spawn error:', err.message);
+      if (!res.headersSent && !headersSentForStream) {
+        res.status(500).json({ error: 'Failed to launch video extraction process.' });
+      } else if (!res.writableEnded) {
+        res.end();
+      }
+    });
+
+    ytdlpProcess.on('close', (code) => {
+      if (clientAborted) return;
+
+      if (code !== 0 && code !== null) {
+        if (canRetryFallback && !headersSentForStream && !res.headersSent) {
+          console.warn('[/api/download] Retrying YouTube stream with android_vr client...');
+          return startStream('android_vr', false);
+        }
+        console.error(`[/api/download] yt-dlp exited with code ${code}: ${stderrOutput.trim()}`);
+        if (!res.headersSent && !headersSentForStream) {
+          return res.status(422).json({ error: formatYtDlpError(stderrOutput) });
+        }
+      }
+
+      if (!res.writableEnded) {
+        res.end();
+      }
+    });
+  }
+
+  const cachedClient = workingClientCache.get(validUrl) || null;
+  const allowFallbackRetry = isYouTube && !cookiesFilePath && cachedClient !== 'android_vr';
+  startStream(cachedClient, allowFallbackRetry);
 });
 
 app.get('/', (req, res) => {
