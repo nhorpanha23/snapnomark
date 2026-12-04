@@ -19,7 +19,7 @@ COPY package.json ./
 RUN npm install --omit=dev
 
 # Copy application files
-COPY index.html server.js ./
+COPY index.html server.js ads.txt ./
 
 EXPOSE 3000
 
